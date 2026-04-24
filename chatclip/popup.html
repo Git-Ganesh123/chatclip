@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=320">
+  <title>ChatClip</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header__brand">
+        <svg class="header__icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+        </svg>
+        <h1 class="header__title">ChatClip</h1>
+      </div>
+      <span class="header__count" id="clipCount">0</span>
+    </header>
+
+    <div class="search">
+      <svg class="search__icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" class="search__input"
+             placeholder="Search saved chats…" autocomplete="off" />
+    </div>
+
+    <div class="clips" id="clipList"></div>
+
+    <div class="empty" id="emptyState" style="display:none">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+      </svg>
+      <p class="empty__text" id="emptyText">No clips yet</p>
+      <p class="empty__hint">Press <kbd>⌘⇧P</kbd> on ChatGPT to clip a chat</p>
+    </div>
+
+    <footer class="footer">
+      <span class="footer__shortcut"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>P</kbd> to clip</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
